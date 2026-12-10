@@ -1,0 +1,55 @@
+name: monolith-dividas
+
+services:
+  dividas:
+    build: .
+    platform: linux/arm64
+    user: "${DIVIDAS_UID:-1000}:${DIVIDAS_GID:-1000}"
+    command:
+      - --data
+      - /data/dados.json
+      - --socket
+      - /socket/painel.sock
+      - --tailscale-login
+      - ${DIVIDAS_TAILSCALE_LOGIN:?Informe o login Tailscale autorizado}
+    volumes:
+      - type: bind
+        source: ${DIVIDAS_DATA_DIR:?Informe o diretório de dados existente}
+        target: /data
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${DIVIDAS_SOCKET_DIR:?Informe o diretório privado do socket existente}
+        target: /socket
+        bind:
+          create_host_path: false
+    network_mode: none
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: "no"
+    stop_grace_period: 12s
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          import socket
+          import sys
+
+          with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as sock:
+              sock.settimeout(2)
+              sock.connect('/socket/painel.sock')
+              sock.sendall(b'GET /healthz HTTP/1.0\r\nHost: localhost\r\n\r\n')
+              with sock.makefile('rb') as response:
+                  status = response.readline().split()
+                  response.read()
+                  sys.exit(0 if status[1:2] == [b'200'] else 1)
+      start_period: 5s
+      start_interval: 1s
+      interval: 30s
+      timeout: 3s
+      retries: 3

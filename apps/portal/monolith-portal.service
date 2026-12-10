@@ -1,0 +1,23 @@
+[Unit]
+Description=Portal pessoal na interface Tailscale
+Wants=monolith-controlador.service
+After=monolith-controlador.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/monolith-portal/apps/portal
+EnvironmentFile=%h/.config/monolith/portal.env
+Environment=PORTAL_RUNTIME_DIR=%t/monolith-portal
+RuntimeDirectory=monolith-portal
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+UMask=0077
+NoNewPrivileges=yes
+InaccessiblePaths=/run/docker.sock
+RestrictAddressFamilies=AF_INET AF_UNIX AF_NETLINK
+ExecStart=/usr/bin/python3 -B portal.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

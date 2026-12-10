@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123d36">
+<title>Painel de dívidas</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="mast">
+  <div class="mast-inner">
+    <span class="mark" aria-hidden="true">≋</span>
+    <h1>Painel de dívidas</h1>
+    <label class="theme"><span>Tema</span><select id="theme">
+      <option value="system">Sistema</option>
+      <option value="light">Claro</option>
+      <option value="dark">Escuro</option>
+    </select></label>
+  </div>
+</header>
+<main>
+<section class="balance" aria-labelledby="balance-label">
+  <h2 id="balance-label">Saldo atual</h2>
+  <strong id="saldo">—</strong>
+  <p id="credit" hidden></p>
+  <dl class="metrics">
+    <div><dt>Dívida original</dt><dd id="divida">—</dd></div>
+    <div><dt>Pagamentos</dt><dd id="pagamento">—</dd></div>
+    <div><dt>Abatimentos</dt><dd id="abatimentos">—</dd></div>
+  </dl>
+</section>
+<p id="status" role="status" aria-live="polite"></p>
+<div class="grid">
+<div>
+<section class="card">
+  <h2 id="form-title">Registrar pagamento</h2>
+  <div role="group" aria-label="Tipo de lançamento" class="choices" id="choices">
+    <button type="button" data-kind="pagamento" aria-pressed="true">Pagamento</button>
+    <button type="button" data-kind="divida" aria-pressed="false">Dívida</button>
+    <button type="button" data-kind="base" aria-pressed="false">Base</button>
+  </div>
+  <form id="editor">
+    <fieldset id="fields" disabled>
+    <label id="name-box" hidden><span id="name-label">Descrição</span><input id="name" maxlength="4096"></label>
+    <div class="field-row"><label><span id="amount-label">Valor pago (R$)</span><input id="amount" inputmode="decimal" placeholder="0,00" required autocomplete="off"></label>
+    <label>Data <span class="optional">(opcional)</span><input id="date" type="date"></label></div>
+    <label id="link-box" hidden>Dívida vinculada<select id="link"></select></label>
+    <label>Observação <span class="optional">(opcional)</span><textarea id="note" rows="2" maxlength="4096"></textarea></label>
+    <p id="deduction" hidden></p>
+    <div class="actions"><button class="primary" type="submit" id="save">Registrar pagamento</button><button id="cancel" type="button" hidden>Cancelar</button></div>
+    </fieldset>
+  </form>
+</section>
+<section class="card simulator">
+  <h2>Simulador sem juros</h2>
+  <label>Parcela mensal (R$)<input id="installment" inputmode="decimal" placeholder="0,00" autocomplete="off"></label>
+  <p id="simulation" aria-live="polite">Informe a parcela para calcular o prazo.</p>
+</section>
+</div>
+<section class="card history">
+  <div class="history-head"><h2>Lançamentos</h2><label><span class="sr-only">Filtrar lançamentos</span><select id="filter"><option value="">Todos</option><option value="pagamento">Pagamentos</option><option value="divida">Dívidas</option><option value="base">Bases</option></select></label></div>
+  <ul id="list"></ul>
+</section>
+</div>
+</main>
+</body>
+</html>

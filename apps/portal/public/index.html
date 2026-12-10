@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101518">
+<title>Aplicações · Monolith</title>
+<link rel="stylesheet" href="/portal.css">
+<script defer src="/portal.js"></script>
+</head>
+<body>
+<header><div class="wrap"><span class="mark" aria-hidden="true"></span>Monolith</div></header>
+<main class="wrap">
+<h1>Aplicações</h1>
+<article class="app-card on-demand" aria-labelledby="nome">
+<div class="card-heading">
+<div class="app-logo"><img src="/logos/dividas.png" width="36" height="36" alt=""></div>
+<div class="info"><h2 id="nome">Dívidas</h2>
+<p id="descricao">Consulte os saldos e registre lançamentos.</p></div>
+</div>
+<div id="status" class="app-status" role="status"><i aria-hidden="true"></i><span>Consultando estado…</span></div>
+<div class="actions"><button id="abrir" type="button" disabled>Ligar e abrir</button>
+<button id="parar" type="button" disabled hidden>Desligar</button></div>
+<p id="aviso" aria-live="polite" hidden></p>
+</article>
+<section id="monitoramento" aria-labelledby="titulo-monitoramento">
+<h2 id="titulo-monitoramento">Monitoramento</h2>
+<p id="aviso-monitoramento" role="status"></p>
+<div id="servicos-monitoramento" class="card-grid"></div>
+</section>
+<noscript>Ative o JavaScript para consultar o estado e controlar a aplicação.</noscript>
+</main>
+</body>
+</html>
